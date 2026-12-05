@@ -1,74 +1,25 @@
 # Lezhi Liu
 
-Computer Science and Mathematics student at NYU, previously at the University of Washington.
+CS & Mathematics at NYU, graduating May 2027.
 
-I'm interested in applied AI and software engineering, especially LLM agents, evaluation, and developer tools.
+I work on the backend side of AI and data products: the services, the state they keep, and the plumbing that lets long-running work fail, retry and pick up where it left off. I'm looking for 2027 new-grad software engineering roles.
 
 [Email](mailto:ll5359@nyu.edu) · [LinkedIn](https://linkedin.com/in/lezhi-liu)
 
----
-
-## Currently
-
-* Building [Claire](https://github.com/lezhi-liu/Claire), an AI calculus tutor with symbolic answer verification and trajectory-based evaluation.
-* Looking for research opportunities in LLM agents and 2027 new-grad software engineering or applied AI roles.
-
----
-
 ## Experience
 
-### Dify · AI Engineer Intern, DevRel
+**Dify** · AI Engineer Intern · May–Aug 2026
 
-*May–Aug 2026*
+I built Dify Bot, the support agent in production in Dify's Discord community of about 30K members. The bot had to keep conversation state across multi-turn threads, hand cases off to humans, and avoid losing long agent runs. I moved those runs out of in-process background tasks and onto Redis Streams consumer groups, with explicit acknowledgment, retries and recovery of stale pending work. After the move, a job no longer depends on one process staying alive.
 
-Built Dify Bot, a production support agent for Dify's 30K-member Discord community. Across 25 merged PRs, worked on message routing, retrieval, multi-turn context, persistence, human handoff, and deployment.
+**Z.ai** · Applied AI Engineer Intern · Jul–Sep 2024
 
-Moved long-running agent jobs from in-process background tasks to Redis Streams consumer groups, adding acknowledgment, retry, and recovery of stale pending work.
+I built applications on the GLM model family. One was a multimodal workflow in which GLM-4V reads the last frame of each CogVideoX clip and plans the next one, producing a continuous multi-clip video. Another turns lecture transcripts into structured notes. I also fine-tuned CogVideoX-2B with LoRA and DeepSpeed ZeRO-2.
 
-### Z.ai (Zhipu AI) · Applied AI Engineer Intern
+## What I'm building
 
-*Jul–Sep 2024*
+Two projects, both in progress: one about serving and data correctness, the other about agent execution and state.
 
-Published notebooks and demos for GLM-4, GLM-4V, CodeGeeX, CogView-3, and CogVideoX in the official [glm-cookbook](https://github.com/MetaGLM/glm-cookbook).
+**[FeedRank](https://github.com/lezhi-liu/FeedRank)**: a backend for a short-video feed. A Java service pages the feed through Redis sessions. A retried request gets exactly the page it already received, and if Redis goes down, the service keeps serving in a clearly marked degraded mode. Offline Python jobs build time-split, versioned artifacts and load each one in a single transaction. Personalized ranking comes next.
 
-Built a pipeline for generating a continuous multi-clip video with CogVideoX and GLM-4V, as well as a long-text workflow that converts lecture transcripts into structured notes. Fine-tuned CogVideoX-2B using LoRA, SAT, DeepSpeed ZeRO-2, and gradient checkpointing.
-
----
-
-## Open Source
-
-* **[langgenius/dify-official-plugins#3595](https://github.com/langgenius/dify-official-plugins/pull/3595)** — Extended Dify's official Discord plugin with bot-token authentication and a `get_channel_messages` tool, expanded the existing webhook functionality, and added test coverage for the provider and tools.
-
-* **[HKUDS/DeepTutor#508](https://github.com/HKUDS/DeepTutor/pull/508)** — Fixed GPT-5 compatibility in the `deeptutor init` wizard by replacing a hardcoded token parameter with the compatibility helper already used elsewhere in the codebase.
-
-* **[MetaGLM/glm-cookbook#39](https://github.com/MetaGLM/glm-cookbook/pull/39)** — Built a CogVideoX demo that extracts the final frame of each generated clip, uses GLM-4V to predict what could happen next, and generates five connected clips for an approximately 30-second video.
-
-* **[MetaGLM/glm-cookbook#41](https://github.com/MetaGLM/glm-cookbook/pull/41)** — Added a long-text processing notebook that turns a raw lecture transcript into structured Markdown notes.
-
----
-
-## Projects
-
-### [Claire](https://github.com/lezhi-liu/Claire)
-
-*Python · FastAPI · React · PostgreSQL · SymPy*
-
-An AI calculus tutor designed around guided dialogue rather than immediately giving students the answer.
-
-Claire uses SymPy and numerical checks to verify derivatives, integrals, and limits. It can extract steps from photographed handwritten work, preserve tutoring sessions in PostgreSQL, and evaluate simulated student trajectories against versioned rubrics, including checks for answer leakage.
-
-### [voice-agent](https://github.com/lezhi-liu/voice-agent)
-
-*JavaScript · Express · WebSocket · Web Audio API*
-
-A voice interface prototype for an AI tutor, built with AssemblyAI's Voice Agent API. The browser streams raw PCM16 microphone audio through an `AudioWorklet`, while a small Express backend issues short-lived tokens so the API key is never exposed to the client.
-
-### [RiskDominion](https://github.com/rlin25/RiskDominion)
-
-A multiplayer strategy game built by a five-person team during a three-day SpacetimeDB hackathon at New York Tech Week. Helped unblock its AI integration by identifying that reducers prohibit external network calls and moving the model interaction into procedures.
-
-### [snowy-village](https://github.com/webimpactuw/snowy-village)
-
-*React · TypeScript*
-
-A production website for a local dessert chain, built with an eight-person Web Impact team at UW. Contributed reusable components and UI fixes across 23 pull requests. [View the live site](https://webimpactuw.github.io/snowy-village/).
+**[memagent](https://github.com/lezhi-liu/memagent)**: a multi-user agent service in Python. A hand-written tool loop with a step limit runs inside each user's own sessions. Every step is scrubbed of secrets and appended to a Postgres log that cannot be edited, and every model call records its cost. Long-term memory built on that log is the current work. Today, each session still starts blank.
