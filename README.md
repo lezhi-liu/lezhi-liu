@@ -2,7 +2,7 @@
 
 CS & Mathematics at NYU, graduating May 2027.
 
-I work on the backend side of AI and data products: the services, the state they keep, and the plumbing that lets long-running work fail, retry and pick up where it left off. I'm looking for 2027 new-grad software engineering roles.
+I build the backend side of AI and data products: services, the state behind them, and execution that survives failures and retries. Looking for 2027 new-grad SWE roles.
 
 [Email](mailto:ll5359@nyu.edu) · [LinkedIn](https://linkedin.com/in/lezhi-liu)
 
@@ -10,16 +10,30 @@ I work on the backend side of AI and data products: the services, the state they
 
 **Dify** · AI Engineer Intern · May–Aug 2026
 
-I built Dify Bot, the support agent in production in Dify's Discord community of about 30K members. The bot had to keep conversation state across multi-turn threads, hand cases off to humans, and avoid losing long agent runs. I moved those runs out of in-process background tasks and onto Redis Streams consumer groups, with explicit acknowledgment, retries and recovery of stale pending work. After the move, a job no longer depends on one process staying alive.
+Built Dify Bot, the production support agent in Dify's Discord community of about 30K members. It keeps state across multi-turn threads and hands cases off to humans. I moved its long-running agent jobs from in-process background tasks to Redis Streams consumer groups, with acknowledgment, retries and recovery of stale pending work, so a job no longer dies with its process.
 
 **Z.ai** · Applied AI Engineer Intern · Jul–Sep 2024
 
-I built applications on the GLM model family. One was a multimodal workflow in which GLM-4V reads the last frame of each CogVideoX clip and plans the next one, producing a continuous multi-clip video. Another turns lecture transcripts into structured notes. I also fine-tuned CogVideoX-2B with LoRA and DeepSpeed ZeRO-2.
+Built applications on GLM models, including a multimodal workflow in which GLM-4V plans each next CogVideoX clip from the last frame of the previous one. Fine-tuned CogVideoX-2B with LoRA and DeepSpeed ZeRO-2.
 
-## What I'm building
+## Projects
 
-Two projects, both in progress: one about serving and data correctness, the other about agent execution and state.
+**[FeedRank](https://github.com/lezhi-liu/FeedRank)** · Java, Spring Boot, PostgreSQL, Redis, Python
 
-**[FeedRank](https://github.com/lezhi-liu/FeedRank)**: a backend for a short-video feed. A Java service pages the feed through Redis sessions. A retried request gets exactly the page it already received, and if Redis goes down, the service keeps serving in a clearly marked degraded mode. Offline Python jobs build time-split, versioned artifacts and load each one in a single transaction. Personalized ranking comes next.
+The serving backend for a short-video recommender, built on the KuaiRand dataset's 1.4M logged exposures.
 
-**[memagent](https://github.com/lezhi-liu/memagent)**: a multi-user agent service in Python. A hand-written tool loop with a step limit runs inside each user's own sessions. Every step is scrubbed of secrets and appended to a Postgres log that cannot be edited, and every model call records its cost. Long-term memory built on that log is the current work. Today, each session still starts blank.
+- Each feed page is committed once by a Redis Lua script, so retries and concurrent requests for one cursor get the same page. A full session over 6,727 candidates serves each video exactly once.
+- When Redis is down, it keeps serving from PostgreSQL in a flagged degraded mode, tested by pausing the real container.
+- Offline jobs build time-split, content-addressed artifacts and switch them in one transaction, with rollback by re-activation. CI covers integration tests on real databases and an end-to-end Compose smoke test.
+
+Next: an event pipeline (transactional outbox to Kafka) and a learned ranker.
+
+**[memagent](https://github.com/lezhi-liu/memagent)** · Python, FastAPI, PostgreSQL
+
+A multi-user agent backend: authenticated sessions, a tool-calling loop over web search, page fetching and a private workspace, and a durable event log for long-term memory to build on.
+
+- Turns are serialized per session by a Postgres advisory lock, across processes. Each step is committed to a trigger-enforced append-only log, so a crash mid-turn leaves an accurate record.
+- Tenant isolation in the API, schema and filesystem: hashed keys, user-scoped queries, composite foreign keys, confined workspace paths. Fetches are re-checked against private addresses on every redirect.
+- Secrets are scrubbed before storage, every model call records tokens, latency and cost, and the test suite runs on a scripted model with no API key.
+
+Next: memory extraction and retrieval over the log, evaluated against no-memory baselines.
