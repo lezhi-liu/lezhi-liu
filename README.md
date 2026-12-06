@@ -16,6 +16,12 @@ Built Dify Bot, the production support agent in Dify's Discord community of abou
 
 Built applications on GLM models, including a multimodal workflow in which GLM-4V plans each next CogVideoX clip from the last frame of the previous one. Fine-tuned CogVideoX-2B with LoRA and DeepSpeed ZeRO-2.
 
+## Open source
+
+**[langgenius/dify-official-plugins#3595](https://github.com/langgenius/dify-official-plugins/pull/3595)** · Python · merged
+
+Added Discord Bot API support to Dify's official Discord plugin: a new `get_channel_messages` tool for reading recent channel messages, an optional bot-token credential, and richer message payloads for the existing webhook tool, all backward compatible with webhook-only setups. Shipped with tests for the provider and both tools.
+
 ## Projects
 
 **[FeedRank](https://github.com/lezhi-liu/FeedRank)** · Java, Spring Boot, PostgreSQL, Redis, Python
