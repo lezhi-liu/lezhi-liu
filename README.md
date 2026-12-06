@@ -12,15 +12,11 @@ I build the backend side of AI and data products: services, the state behind the
 
 Built Dify Bot, the production support agent in Dify's Discord community of about 30K members. It keeps state across multi-turn threads and hands cases off to humans. I moved its long-running agent jobs from in-process background tasks to Redis Streams consumer groups, with acknowledgment, retries and recovery of stale pending work, so a job no longer dies with its process.
 
+Upstreamed Discord Bot API support to Dify's official Discord plugin ([#3595](https://github.com/langgenius/dify-official-plugins/pull/3595), merged): a new `get_channel_messages` tool and an optional bot-token credential, backward compatible with webhook-only setups, with tests.
+
 **Z.ai** · Applied AI Engineer Intern · Jul–Sep 2024
 
 Built applications on GLM models, including a multimodal workflow in which GLM-4V plans each next CogVideoX clip from the last frame of the previous one. Fine-tuned CogVideoX-2B with LoRA and DeepSpeed ZeRO-2.
-
-## Open source
-
-**[langgenius/dify-official-plugins#3595](https://github.com/langgenius/dify-official-plugins/pull/3595)** · Python · merged
-
-Added Discord Bot API support to Dify's official Discord plugin: a new `get_channel_messages` tool for reading recent channel messages, an optional bot-token credential, and richer message payloads for the existing webhook tool, all backward compatible with webhook-only setups. Shipped with tests for the provider and both tools.
 
 ## Projects
 
